@@ -38,7 +38,6 @@ use crate::{GetOptions, PutPayload};
 
 /// A specialized `Error` for in-memory object store-related errors
 #[derive(Debug, Snafu)]
-#[allow(missing_docs)]
 enum Error {
     #[snafu(display("No data in memory found. Location: {path}"))]
     NoDataInMemory { path: String },
@@ -467,12 +466,6 @@ impl InMemory {
         let storage = self.storage.read();
         let storage = Arc::new(RwLock::new(storage.clone()));
         Self { storage }
-    }
-
-    /// Creates a clone of the store
-    #[deprecated(note = "Use fork() instead")]
-    pub async fn clone(&self) -> Self {
-        self.fork()
     }
 
     async fn entry(&self, location: &Path) -> Result<Entry> {
